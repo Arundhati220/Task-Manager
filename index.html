@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interactive Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Interactive Task Manager</h1>
+      <p class="lead">Add tasks, mark them complete, and keep your list across refreshes.</p>
+    </header>
+
+    <!-- Task Form -->
+    <section aria-labelledby="add-task-heading" class="card">
+      <h2 id="add-task-heading">Add a new task</h2>
+      <form id="task-form" novalidate>
+        <div class="form-row">
+          <label for="task-title">Task</label>
+          <input id="task-title" type="text" name="title" placeholder="e.g. Finish JS homework" required />
+          <span class="error" id="title-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="task-due">Due date (optional)</label>
+          <input id="task-due" type="date" name="due" />
+        </div>
+
+        <div class="form-row">
+          <label for="task-priority">Priority</label>
+          <select id="task-priority" name="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Add Task</button>
+          <button type="reset" class="btn btn-ghost">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Tasks List -->
+    <section aria-labelledby="tasks-heading" class="card">
+      <h2 id="tasks-heading">Your Tasks</h2>
+      <div id="empty-state" class="empty">No tasks yet — add one above!</div>
+      <ul id="tasks-list" class="tasks" aria-live="polite"></ul>
+    </section>
+
+    <footer class="footer">
+      <p>Saved locally in your browser using <code>localStorage</code>.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
